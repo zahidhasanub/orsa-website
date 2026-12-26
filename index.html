@@ -505,49 +505,87 @@
     .bank-row dd{text-align:left}
   }
 
-  .directory-search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .count-badge{
+    display:inline-flex;align-items:center;vertical-align:middle;
+    margin-left:10px;padding:4px 14px;border-radius:999px;
+    background:var(--green);color:var(--gold-soft);border:1.5px solid var(--gold);
+    font-family:"Hind Siliguri",sans-serif;font-size:14px;font-weight:700;white-space:nowrap;
+  }
+  .directory-search{margin-bottom:20px}
   .directory-search input{
-    flex:1;min-width:220px;font-family:inherit;font-size:16.5px;color:var(--muted);
-    background:var(--surface-2);border:1.5px dashed var(--field-line);
-    border-radius:12px;padding:12px 14px;min-height:50px;
+    width:100%;font-family:inherit;font-size:16.5px;color:var(--ink);
+    background:var(--field-bg);border:1.5px solid var(--field-line);
+    border-radius:12px;padding:12px 16px;min-height:54px;
   }
-  .skeleton-row{
-    display:flex;align-items:center;gap:14px;padding:14px 4px;
-    border-bottom:1px dashed var(--line);
+  .directory-search input:focus{outline:3px solid var(--gold-pale);border-color:var(--gold)}
+  .member-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .member-card{
+    flex:1 1 300px;max-width:338px;
+    background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--green);
+    border-radius:16px;padding:24px 20px 20px;text-align:center;box-shadow:var(--shadow);
   }
-  .skeleton-row:last-child{border-bottom:none;padding-bottom:2px}
-  .skeleton-row .avatar{
-    flex:0 0 auto;width:46px;height:46px;border-radius:50%;
-    background:var(--surface-2);border:1.5px dashed var(--field-line);color:var(--muted);
+  .member-card .avatar{
+    width:72px;height:72px;margin:0 auto 12px;border-radius:50%;
+    background:var(--green);color:var(--gold-soft);
+    border:3px solid var(--gold-pale);outline:2px solid var(--gold);
     display:flex;align-items:center;justify-content:center;
   }
-  .skeleton-row .lines{flex:1;min-width:0}
-  .skeleton-row .bar{height:11px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
-  .skeleton-row .bar + .bar{margin-top:8px;width:55%}
-  .skeleton-row .tag{
-    flex:0 0 auto;font-size:13px;font-weight:700;color:var(--muted);
-    border:1.5px dashed var(--field-line);border-radius:999px;padding:3px 12px;
+  .member-card .member-id{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;
+    color:var(--green-deep);background:var(--gold-pale);border:1.5px solid var(--gold);
+    padding:2px 12px;border-radius:999px;
   }
+  @media (prefers-color-scheme: dark){ .member-card .member-id{color:var(--gold-soft)} }
+  .member-card .member-name{font-family:"Noto Serif Bengali",serif;font-size:21px;font-weight:700;line-height:1.4;margin-top:10px}
+  .member-card .member-name-en{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .member-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .member-meta span{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:14px;font-weight:600;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line);
+    padding:4px 12px;border-radius:999px;
+  }
+  .member-meta .blood-tag{color:#b3261e;font-weight:700}
+  @media (prefers-color-scheme: dark){ .member-meta .blood-tag{color:#f2b8b5} }
+  .call-link{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:46px;
+    padding:9px 20px;border-radius:999px;background:var(--green);color:#fff;
+    font-weight:700;font-size:16px;letter-spacing:.03em;text-decoration:none;
+    transition:background .15s ease;
+  }
+  .call-link:hover{background:var(--green-deep);color:#fff}
+  .member-empty{
+    margin:0;text-align:center;color:var(--muted);font-weight:600;font-size:16px;
+    background:var(--surface);border:1.5px dashed var(--field-line);
+    border-radius:16px;padding:26px 20px;
+  }
+  @media (max-width:860px){ .member-card{flex-basis:calc(50% - 8px);max-width:none} }
+  @media (max-width:560px){ .member-card{flex-basis:100%} }
 
   .blood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .blood-chip{
-    font-family:inherit;cursor:pointer;text-align:center;
+  .blood-card{
+    text-align:center;
     background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
-    padding:20px 10px 16px;box-shadow:var(--shadow);color:var(--ink);
-    transition:border-color .15s ease,background .15s ease;
+    padding:20px 14px 16px;box-shadow:var(--shadow);color:var(--ink);
   }
-  .blood-chip .group{
+  .blood-card.has-donors{border-top:5px solid #b3261e}
+  .blood-card .group{
     font-family:"Noto Serif Bengali",serif;font-size:28px;font-weight:800;color:var(--green-deep);
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
-  @media (prefers-color-scheme: dark){ .blood-chip .group{color:var(--gold-soft)} }
-  .blood-chip .drop{color:#b3261e}
-  @media (prefers-color-scheme: dark){ .blood-chip .drop{color:#f2b8b5} }
-  .blood-chip .state{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
-  .blood-chip:hover{border-color:var(--gold)}
-  .blood-chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-pale)}
-  .blood-msg{margin:16px 0 0;font-weight:600;font-size:15.5px;color:var(--muted)}
-  .blood-msg strong{color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .blood-card .group{color:var(--gold-soft)} }
+  .blood-card .drop{color:#b3261e}
+  @media (prefers-color-scheme: dark){ .blood-card .drop{color:#f2b8b5} }
+  .blood-card .state{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--muted)}
+  .donor-list{margin:12px 0 0;padding:0;list-style:none}
+  .donor-list li{padding:10px 0;border-top:1px dashed var(--line)}
+  .donor-list .donor-name{display:block;font-weight:700;font-size:15.5px;line-height:1.45}
+  .donor-list .donor-call{
+    display:inline-flex;align-items:center;gap:6px;margin-top:4px;min-height:36px;
+    font-weight:700;font-size:15px;letter-spacing:.03em;text-decoration:none;color:var(--green);
+  }
+  @media (prefers-color-scheme: dark){ .donor-list .donor-call{color:var(--gold-soft)} }
+  .donor-list .donor-call:hover{text-decoration:underline}
 
   .constitution-doc{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
   .constitution-doc .doc-ico{
@@ -1362,56 +1400,130 @@
     </article>
   </section>
 
-  <!-- Member directory (draft) -->
+  <!-- Member directory -->
   <section id="members">
     <div class="sec-head">
-      <h2>সদস্য তালিকা <span class="soon-badge">শীঘ্রই আসছে</span></h2>
+      <h2>সদস্য তালিকা <span class="count-badge">নিবন্ধিত সদস্য ৫ জন</span></h2>
       <div class="rule"></div>
-      <p>নিবন্ধিত সদস্যদের তালিকা এখানে থাকবে — নাম দিয়ে খুঁজে সহরোভারদের খুঁজে পাওয়া যাবে।</p>
+      <p>নিবন্ধন ফর্ম থেকে পাওয়া তথ্য অনুযায়ী ORSA-র নিবন্ধিত সদস্যদের তালিকা। নাম দিয়ে খুঁজে সহরোভারদের খুঁজে পাওয়া যাবে, আর মোবাইল নম্বরে চাপ দিলেই কল যাবে।</p>
     </div>
-    <div class="draft-panel">
-      <div class="directory-search">
-        <input type="text" disabled placeholder="সদস্যের নাম দিয়ে খুঁজুন — তালিকা শীঘ্রই আসছে" aria-label="সদস্য খোঁজা (শীঘ্রই আসছে)" />
-      </div>
-      <div aria-hidden="true">
-        <div class="skeleton-row">
-          <span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></span>
-          <span class="lines"><span class="bar" style="display:block;width:72%"></span><span class="bar" style="display:block"></span></span>
-          <span class="tag">শীঘ্রই</span>
-        </div>
-        <div class="skeleton-row">
-          <span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></span>
-          <span class="lines"><span class="bar" style="display:block;width:58%"></span><span class="bar" style="display:block"></span></span>
-          <span class="tag">শীঘ্রই</span>
-        </div>
-        <div class="skeleton-row">
-          <span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></span>
-          <span class="lines"><span class="bar" style="display:block;width:66%"></span><span class="bar" style="display:block"></span></span>
-          <span class="tag">শীঘ্রই</span>
-        </div>
-      </div>
-      <p class="draft-note" style="margin-top:18px"><strong>খসড়া অংশ:</strong> সদস্যদের তথ্য প্রস্তুত হলেই ছবি, সদস্য নম্বর ও রোভারিংয়ের বছরসহ তালিকা এখানে প্রকাশ করা হবে।</p>
+    <div class="directory-search">
+      <input type="search" id="member-search" placeholder="সদস্যের নাম দিয়ে খুঁজুন (বাংলা বা English)" aria-label="সদস্যের নাম দিয়ে খুঁজুন" autocomplete="off" />
     </div>
+    <div class="member-grid" id="member-grid">
+      <article class="member-card" data-search="জাহিদ হাসান md. zahid hasan orsa-001">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-001</span>
+        <h3 class="member-name">জাহিদ হাসান</h3>
+        <p class="member-name-en">MD. Zahid Hasan</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ O+</span>
+          <span>রোভারিং 2016–2022</span>
+          <span>স্তর: Service</span>
+        </div>
+        <a class="call-link" href="tel:+8801710327272" aria-label="জাহিদ হাসান-কে কল করুন"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01710327272</a>
+      </article>
+      <article class="member-card" data-search="রোকন উদ্দিন ওয়ারেচী rukon uddin waresi orsa-002">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-002</span>
+        <h3 class="member-name">রোকন উদ্দিন ওয়ারেচী</h3>
+        <p class="member-name-en">Rukon Uddin Waresi</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ B+</span>
+          <span>রোভারিং 2014–2021</span>
+          <span>স্তর: Service</span>
+        </div>
+        <a class="call-link" href="tel:+8801312675263" aria-label="রোকন উদ্দিন ওয়ারেচী-কে কল করুন"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01312675263</a>
+      </article>
+      <article class="member-card" data-search="লাবীব মোহাম্মদ তক্বী labib mohammad taqui orsa-003">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-003</span>
+        <h3 class="member-name">লাবীব মোহাম্মদ তক্বী</h3>
+        <p class="member-name-en">Labib Mohammad Taqui</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ B+</span>
+          <span>রোভারিং 2013–2019</span>
+          <span>স্তর: Service</span>
+        </div>
+        <a class="call-link" href="tel:+8801837482326" aria-label="লাবীব মোহাম্মদ তক্বী-কে কল করুন"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01837482326</a>
+      </article>
+      <article class="member-card" data-search="মঈনুদ্দীন মহি moinuddin mohi orsa-004">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-004</span>
+        <h3 class="member-name">মঈনুদ্দীন মহি</h3>
+        <p class="member-name-en">Moinuddin Mohi</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ A+</span>
+          <span>রোভারিং 2016–2023</span>
+          <span>স্তর: SRM</span>
+        </div>
+        <a class="call-link" href="tel:+8801848135757" aria-label="মঈনুদ্দীন মহি-কে কল করুন"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01848135757</a>
+      </article>
+      <article class="member-card" data-search="মুহাম্মদ জানে আলম mohammad jane alam orsa-005">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-005</span>
+        <h3 class="member-name">মুহাম্মদ জানে আলম</h3>
+        <p class="member-name-en">Mohammad Jane Alam</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ A+</span>
+          <span>রোভারিং 2017–2022</span>
+          <span>স্তর: Senior Rover Mate</span>
+        </div>
+        <a class="call-link" href="tel:+8801778799378" aria-label="মুহাম্মদ জানে আলম-কে কল করুন"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01778799378</a>
+      </article>
+    </div>
+    <p class="member-empty" id="member-empty" hidden>এই নামে কোনো সদস্য পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজে দেখুন।</p>
   </section>
 
-  <!-- Blood donors (draft) -->
+  <!-- Blood donors -->
   <section id="blood-donors">
     <div class="sec-head">
-      <h2>রক্তদাতার তালিকা <span class="soon-badge">শীঘ্রই আসছে</span></h2>
+      <h2>রক্তদাতার তালিকা <span class="count-badge">রক্তদাতা ৫ জন</span></h2>
       <div class="rule"></div>
-      <p>জরুরি প্রয়োজনে কাজে লাগার জন্য রক্তের গ্রুপ অনুযায়ী ORSA সদস্যদের রক্তদাতার তালিকা এখানে সাজানো হবে। গ্রুপে চাপ দিয়ে দেখুন।</p>
+      <p>জরুরি প্রয়োজনে কাজে লাগার জন্য রক্তের গ্রুপ অনুযায়ী ORSA সদস্যদের রক্তদাতার তালিকা। মোবাইল নম্বরে চাপ দিলেই কল যাবে।</p>
     </div>
-    <div class="blood-grid" id="blood-grid">
-      <button type="button" class="blood-chip" data-group="A+" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>A+</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="A−" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>A−</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="B+" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>B+</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="B−" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>B−</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="AB+" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>AB+</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="AB−" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>AB−</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="O+" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>O+</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
-      <button type="button" class="blood-chip" data-group="O−" aria-pressed="false"><span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>O−</span><span class="state">তালিকা শীঘ্রই আসছে</span></button>
+    <div class="blood-grid">
+      <div class="blood-card has-donors">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>A+</span>
+        <ul class="donor-list">
+          <li><span class="donor-name">মঈনুদ্দীন মহি</span><a class="donor-call" href="tel:+8801848135757" aria-label="মঈনুদ্দীন মহি-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01848135757</a></li>
+          <li><span class="donor-name">মুহাম্মদ জানে আলম</span><a class="donor-call" href="tel:+8801778799378" aria-label="মুহাম্মদ জানে আলম-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01778799378</a></li>
+        </ul>
+      </div>
+      <div class="blood-card">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>A−</span>
+        <span class="state">এখনো কেউ নিবন্ধন করেননি</span>
+      </div>
+      <div class="blood-card has-donors">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>B+</span>
+        <ul class="donor-list">
+          <li><span class="donor-name">রোকন উদ্দিন ওয়ারেচী</span><a class="donor-call" href="tel:+8801312675263" aria-label="রোকন উদ্দিন ওয়ারেচী-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01312675263</a></li>
+          <li><span class="donor-name">লাবীব মোহাম্মদ তক্বী</span><a class="donor-call" href="tel:+8801837482326" aria-label="লাবীব মোহাম্মদ তক্বী-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01837482326</a></li>
+        </ul>
+      </div>
+      <div class="blood-card">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>B−</span>
+        <span class="state">এখনো কেউ নিবন্ধন করেননি</span>
+      </div>
+      <div class="blood-card">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>AB+</span>
+        <span class="state">এখনো কেউ নিবন্ধন করেননি</span>
+      </div>
+      <div class="blood-card">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>AB−</span>
+        <span class="state">এখনো কেউ নিবন্ধন করেননি</span>
+      </div>
+      <div class="blood-card has-donors">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>O+</span>
+        <ul class="donor-list">
+          <li><span class="donor-name">জাহিদ হাসান</span><a class="donor-call" href="tel:+8801710327272" aria-label="জাহিদ হাসান-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01710327272</a></li>
+        </ul>
+      </div>
+      <div class="blood-card">
+        <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>O−</span>
+        <span class="state">এখনো কেউ নিবন্ধন করেননি</span>
+      </div>
     </div>
-    <p class="blood-msg" id="blood-msg" role="status">সদস্যদের রক্তের গ্রুপের তথ্য প্রস্তুত হলেই প্রতিটি গ্রুপের রক্তদাতাদের নাম ও যোগাযোগ এখানে পাওয়া যাবে।</p>
   </section>
 
   <!-- Constitution (draft) -->
@@ -1864,15 +1976,20 @@
 </script>
 <script>
 (function(){
-  var grid = document.getElementById('blood-grid');
-  var msg = document.getElementById('blood-msg');
-  if (!grid || !msg) return;
-  var chips = grid.querySelectorAll('.blood-chip');
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      msg.innerHTML = '<strong>' + chip.getAttribute('data-group') + '</strong> গ্রুপের রক্তদাতার তালিকা শীঘ্রই আসছে — তথ্য প্রস্তুত হলেই এখানে নাম ও যোগাযোগ পাওয়া যাবে।';
+  var input = document.getElementById('member-search');
+  var grid = document.getElementById('member-grid');
+  var empty = document.getElementById('member-empty');
+  if (!input || !grid) return;
+  var cards = grid.querySelectorAll('.member-card');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = !q || card.getAttribute('data-search').indexOf(q) !== -1;
+      card.hidden = !match;
+      if (match) visible++;
     });
+    if (empty) empty.hidden = visible !== 0;
   });
 })();
 </script>
