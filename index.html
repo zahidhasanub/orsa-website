@@ -440,6 +440,31 @@
   .notice-sign{margin:28px 0 0;text-align:right;font-size:16px;color:var(--muted)}
   .notice-sign strong{display:block;font-family:"Noto Serif Bengali",serif;font-size:19px;color:var(--ink)}
 
+  /* ---------- Event facts & fees (iftar notice) ---------- */
+  .event-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 6px}
+  .event-fact{
+    background:var(--green-deep);color:#eaf4ee;border-radius:16px;
+    padding:20px 16px;text-align:center;border-bottom:5px solid var(--gold);
+  }
+  .event-fact .ef-label{display:block;font-size:14px;font-weight:700;letter-spacing:.05em;color:var(--gold-soft)}
+  .event-fact .ef-value{display:block;margin-top:6px;font-family:"Noto Serif Bengali",serif;font-size:clamp(20px,3.4vw,26px);font-weight:800;line-height:1.4;color:#fff}
+  .fee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .fee-card{
+    background:var(--gold-pale);border:1.5px solid var(--gold);border-radius:16px;
+    padding:20px 14px;text-align:center;
+  }
+  .fee-card .fee-who{display:block;font-size:15.5px;font-weight:700;color:var(--green-deep);line-height:1.5}
+  @media (prefers-color-scheme: dark){ .fee-card .fee-who{color:var(--gold-soft)} }
+  .fee-card .fee-amount{display:block;margin-top:8px;font-family:"Noto Serif Bengali",serif;font-size:clamp(30px,5vw,40px);font-weight:800;line-height:1.2;color:var(--green-deep)}
+  @media (prefers-color-scheme: dark){ .fee-card .fee-amount{color:#fff} }
+  .fee-card .fee-unit{display:block;font-size:15px;font-weight:700;color:var(--muted)}
+  @media (max-width:640px){
+    .event-facts{grid-template-columns:1fr}
+    .fee-grid{grid-template-columns:1fr}
+    .fee-card{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:16px 20px}
+    .fee-card .fee-amount{margin-top:0}
+  }
+
   /* ---------- Official letter as text document ---------- */
   .letter-doc{
     max-width:880px;margin:0 auto;padding:48px 52px 44px;
@@ -1403,7 +1428,7 @@
   <!-- Member directory -->
   <section id="members">
     <div class="sec-head">
-      <h2>সদস্য তালিকা <span class="count-badge">নিবন্ধিত সদস্য ৫ জন</span></h2>
+      <h2>সদস্য তালিকা <span class="count-badge">নিবন্ধিত সদস্য ৭ জন</span></h2>
       <div class="rule"></div>
       <p>নিবন্ধন ফর্ম থেকে পাওয়া তথ্য অনুযায়ী ORSA-র নিবন্ধিত সদস্যদের তালিকা। নাম দিয়ে খুঁজে সহরোভারদের খুঁজে পাওয়া যাবে, আর মোবাইল নম্বরে চাপ দিলেই কল যাবে।</p>
     </div>
@@ -1471,6 +1496,28 @@
         </div>
         <a class="call-link" href="tel:+8801778799378" aria-label="মুহাম্মদ জানে আলম-কে কল করুন"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01778799378</a>
       </article>
+      <article class="member-card" data-search="মোহাম্মদ জসিম উদ্দিন mohammad jasim uddin orsa-006">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-006</span>
+        <h3 class="member-name">মোহাম্মদ জসিম উদ্দিন</h3>
+        <p class="member-name-en">Mohammad Jasim Uddin</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ O+</span>
+          <span>রোভারিং 2012–2016</span>
+          <span>স্তর: Membership</span>
+        </div>
+      </article>
+      <article class="member-card" data-search="মোহাম্মদ আবু নোমান mohammed abu noman orsa-007">
+        <div class="avatar"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div>
+        <span class="member-id">ORSA-007</span>
+        <h3 class="member-name">মোহাম্মদ আবু নোমান</h3>
+        <p class="member-name-en">Mohammed Abu Noman</p>
+        <div class="member-meta">
+          <span class="blood-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg> রক্তের গ্রুপ B+</span>
+          <span>রোভারিং 2003–2004</span>
+          <span>স্তর: Rover Squire</span>
+        </div>
+      </article>
     </div>
     <p class="member-empty" id="member-empty" hidden>এই নামে কোনো সদস্য পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজে দেখুন।</p>
   </section>
@@ -1478,7 +1525,7 @@
   <!-- Blood donors -->
   <section id="blood-donors">
     <div class="sec-head">
-      <h2>রক্তদাতার তালিকা <span class="count-badge">রক্তদাতা ৫ জন</span></h2>
+      <h2>রক্তদাতার তালিকা <span class="count-badge">রক্তদাতা ৭ জন</span></h2>
       <div class="rule"></div>
       <p>জরুরি প্রয়োজনে কাজে লাগার জন্য রক্তের গ্রুপ অনুযায়ী ORSA সদস্যদের রক্তদাতার তালিকা। মোবাইল নম্বরে চাপ দিলেই কল যাবে।</p>
     </div>
@@ -1499,6 +1546,7 @@
         <ul class="donor-list">
           <li><span class="donor-name">রোকন উদ্দিন ওয়ারেচী</span><a class="donor-call" href="tel:+8801312675263" aria-label="রোকন উদ্দিন ওয়ারেচী-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01312675263</a></li>
           <li><span class="donor-name">লাবীব মোহাম্মদ তক্বী</span><a class="donor-call" href="tel:+8801837482326" aria-label="লাবীব মোহাম্মদ তক্বী-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01837482326</a></li>
+          <li><span class="donor-name">মোহাম্মদ আবু নোমান</span></li>
         </ul>
       </div>
       <div class="blood-card">
@@ -1517,6 +1565,7 @@
         <span class="group"><svg class="drop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg>O+</span>
         <ul class="donor-list">
           <li><span class="donor-name">জাহিদ হাসান</span><a class="donor-call" href="tel:+8801710327272" aria-label="জাহিদ হাসান-কে কল করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01710327272</a></li>
+          <li><span class="donor-name">মোহাম্মদ জসিম উদ্দিন</span></li>
         </ul>
       </div>
       <div class="blood-card">
