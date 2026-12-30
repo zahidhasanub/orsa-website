@@ -900,6 +900,7 @@
   </div>
 </nav>
 
+<div class="urgent-notice" style="background:#fff3cd;border:1px solid #e6c65c;border-radius:12px;padding:10px 14px;margin:14px auto;max-width:1100px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px"><span>⚠️ <strong>জরুরি নোটিশ:</strong> শীতবস্ত্র বিতরণের অনুদান জমা দেওয়ার শেষ তারিখ <strong>৬ জানুয়ারি ২০২৭</strong></span><a href="#notice" style="background:#00695c;color:#fff;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px">বিস্তারিত দেখুন</a></div>
 <main class="wrap">
 
   <!-- About -->
@@ -2518,6 +2519,30 @@
     });
   });
 })();
+</script>
+<style id="compact-home">
+nav.chips{position:sticky;top:0;z-index:50;background:rgba(0,60,52,.97);padding:6px 0}
+nav.chips a{font-size:13px;padding:5px 10px}
+section{padding-top:22px!important;padding-bottom:22px!important}
+.btn{padding:8px 16px!important;font-size:14px!important}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more-btn{background:none;border:1px solid #00695c;color:#00695c;border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer;margin:6px 0}
+@media(max-width:640px){.member-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.member-card{padding:12px 8px!important}.member-photo{width:84px!important;height:104px!important}.member-name{font-size:16px!important}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('#news .news-card, #notice .notice-card, #rover-group .rover-notice-card').forEach(function(card){
+  var ps=card.querySelectorAll('p'); if(!ps.length) return;
+  var total=0; ps.forEach(function(x){total+=x.textContent.length});
+  if(total<220 && ps.length<3) return;
+  ps.forEach(function(x,i){ if(i===0) x.classList.add('clamp2'); else x.style.display='none'; x.dataset.orig=x.style.display;});
+  var b=document.createElement('button'); b.className='more-btn'; b.textContent='আরো দেখুন';
+  b.onclick=function(){ var open=b.textContent==='কম দেখুন';
+    ps.forEach(function(x,i){ if(i===0) x.classList.toggle('clamp2',open); else x.style.display=open?'none':'';});
+    b.textContent=open?'আরো দেখুন':'কম দেখুন'; };
+  ps[ps.length-1].after(b);
+ });
+});
 </script>
 </body>
 </html>
