@@ -883,6 +883,17 @@
 <nav class="chips" aria-label="পেজের অংশসমূহ"><div class="wrap"><a href="#notice">আসন্ন কর্মসূচি</a><a href="#news">খবর</a><a href="#notice">নোটিশ</a><a href="#rover-group">রোভার কর্নার</a><a href="#members">সদস্য</a><a href="#blood-donors">রক্তদাতা</a><a href="#committee">কমিটি</a><a href="#gallery">গ্যালারি</a><a href="#contact">যোগাযোগ</a><a href="#form">নিবন্ধন →</a></div></nav>
 
 <div class="urgent-notice" style="background:#fff3cd;color:#3a2f00;border:1px solid #e6c65c;border-radius:12px;padding:10px 14px;margin:14px auto;max-width:1100px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px"><span>⚠️ <strong>জরুরি নোটিশ:</strong> শীতবস্ত্র বিতরণের অনুদান জমা দেওয়ার শেষ তারিখ <strong>৬ জানুয়ারি ২০২৭</strong></span><a href="#notice" style="background:#00695c;color:#fff;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px">বিস্তারিত দেখুন</a></div>
+<div id="orsa-extras" style="max-width:1100px;margin:10px auto;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px">
+<span id="countdown" style="background:#00695c;color:#fff;border-radius:999px;padding:6px 14px"></span>
+<a href="https://wa.me/?text=https://orsactg.vercel.app" target="_blank" rel="noopener" style="border:1px solid #00695c;color:#00695c;border-radius:999px;padding:6px 14px;text-decoration:none">WhatsApp-এ শেয়ার</a>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('https://orsactg.vercel.app');this.textContent='লিংক কপি হয়েছে'" style="border:1px solid #00695c;background:none;color:#00695c;border-radius:999px;padding:6px 14px;cursor:pointer">লিংক কপি</button>
+<a href="#blood-donors" style="background:#b71c1c;color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none">জরুরি রক্তের অনুরোধ</a></div>
+<script>
+(function(){var d=new Date('2027-01-06T23:59:59+06:00'),now=new Date(),days=Math.ceil((d-now)/864e5);
+var el=document.getElementById('countdown'); if(el) el.textContent=days>0?('শীতবস্ত্র অনুদানের আর '+days.toLocaleString('bn-BD')+' দিন বাকি'):'শীতবস্ত্র অনুদানের শেষ তারিখ পার হয়েছে';
+document.querySelectorAll('.gallery-photo img,.news-photo img,.rover-notice-photo img').forEach(function(img){img.style.cursor='zoom-in';img.onclick=function(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:999;display:flex;align-items:center;justify-content:center';o.innerHTML='<img src="'+img.src+'" style="max-width:96%;max-height:96%;object-fit:contain">';o.onclick=function(){o.remove()};document.body.appendChild(o)}});
+})();
+</script>
 <main class="wrap">
 
   <!-- About -->
