@@ -2539,5 +2539,15 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 });
 </script>
+<style id="orsa-beauty">
+.member-card,.committee-card,.notice-card,.rover-notice-card{border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.18);transition:transform .25s}
+.member-card:hover{transform:translateY(-3px)}
+section{animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+#backTop{position:fixed;right:16px;bottom:16px;z-index:99;background:#00695c;color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);display:none}
+</style>
+<button id="backTop" aria-label="উপরে যান" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>window.addEventListener('scroll',function(){document.getElementById('backTop').style.display=window.scrollY>600?'block':'none'});</script>
 </body>
 </html>
